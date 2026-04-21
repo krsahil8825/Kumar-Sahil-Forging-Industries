@@ -4,9 +4,18 @@
 
 export const SITE = {
     url: "kumarsahilforgingindustries.pages.dev",
+    email: "contact@kumarsahilforgingindustries.pages.dev",
+    phone: "+91 90000 00000",
     locale: "en-IN",
     name: "Kumar Sahil Forging Industries",
     shortName: "KSFI",
+    address: {
+        street: "123 Industrial Area, Sector 62",
+        city: "Noida",
+        state: "Uttar Pradesh",
+        zip: "110001",
+        country: "India",
+    },
 } as const;
 
 
@@ -63,7 +72,7 @@ export const COMPANY = {
 
 
 // ==============================
-// About Content (Structured for UI Sections)
+// About Content
 // ==============================
 
 export const ABOUT = {

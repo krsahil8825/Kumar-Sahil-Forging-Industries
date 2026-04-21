@@ -1,66 +1,92 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Mail, MapPin, Phone } from "lucide-react";
+import { Link } from "react-router-dom";
 
+import { FOOTER_LINKS } from "../config/route";
+import { SITE, BRAND, COMPANY } from "../config/site-config";
 
-interface FooterLink {
-  name: string;
-  path: string;
-}
+export default function Footer() {
+    return (
+        <footer className="w-full border-t border-outline-variant bg-surface py-12">
+            <div className="max-w-7xl mx-auto px-6">
+                {/* Top Section */}
 
-export default function Footer()  {
-  const footerLinks: FooterLink[] = [
-    { name: 'Privacy Policy', path: '/privacy-policy' },
-    { name: 'Terms of Service', path: '/terms-of-service' },
-    { name: 'ISO Certifications', path: '/iso-certifications' },
-    { name: 'Support', path: '/support' },
-  ];
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+                    {/* Brand Info */}
 
-  return (
-    <footer className="w-full border-t border-outline-variant bg-surface py-12">
-      <div className="max-w-[1280px] mx-auto px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
-          <div className="flex flex-col gap-2 items-center md:items-start text-center md:text-left">
-            <div className="text-xl font-black tracking-tighter text-primary uppercase">
-              PrimeForge Industries
+                    <div className="flex flex-col gap-3 text-center md:text-left">
+                        <h2 className="text-lg font-black tracking-tight text-primary uppercase">{SITE.name}</h2>
+
+                        <p className="text-sm text-on-surface-variant leading-relaxed max-w-sm mx-auto md:mx-0">
+                            {COMPANY.description}
+                        </p>
+
+                        <span className="text-xs uppercase tracking-widest text-primary font-bold">{BRAND.tagline}</span>
+                    </div>
+
+                    {/* Navigation Links */}
+
+                    <div className="flex flex-col items-center md:items-start gap-3">
+                        <h3 className="text-xs font-bold uppercase tracking-widest text-primary text-center md:text-left">
+                            Quick Links
+                        </h3>
+
+                        <div className="flex flex-col gap-2 text-center md:text-left">
+                            {FOOTER_LINKS.map((link) => (
+                                <Link
+                                    key={link.name}
+                                    to={link.path}
+                                    className="text-sm text-on-surface-variant hover:text-primary transition-colors"
+                                >
+                                    {link.name}
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Contact Info */}
+
+                    <div className="flex flex-col items-center md:items-start gap-4">
+                        <h3 className="text-xs font-bold uppercase tracking-widest text-primary text-center md:text-left">
+                            Contact
+                        </h3>
+
+                        <div className="flex flex-col gap-3 text-sm text-on-surface-variant">
+                            <div className="flex items-center justify-center md:justify-start gap-2 w-full">
+                                <Mail size={16} />
+                                <span className="break-all min-w-0">
+                                    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                                </span>
+                            </div>
+
+                            <div className="flex items-center justify-center md:justify-start gap-2 w-full">
+                                <Phone size={16} />
+                                <span>
+                                    <a href={`tel:${SITE.phone}`}>{SITE.phone}</a>
+                                </span>
+                            </div>
+
+                            <div className="flex items-center justify-center md:justify-start gap-2 w-full">
+                                <MapPin size={16} />
+                                <span>
+                                    {SITE.address.street}, {SITE.address.city}, {SITE.address.state} {SITE.address.zip}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Bottom Section */}
+                <div className="pt-6 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-on-surface-variant">
+                    <p>
+                        Copyright &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.
+                    </p>
+
+                    <div className="flex gap-6 text-xs uppercase tracking-widest text-primary font-semibold">
+                        <span>{COMPANY.type}</span>
+                        <span>{SITE.address.country}</span>
+                    </div>
+                </div>
             </div>
-            <p className="text-sm text-on-surface-variant max-w-sm">
-              Leading the transformation of industrial manufacturing through digital integration and material science innovation.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-8">
-            {footerLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.path}
-                className="text-sm font-medium text-on-surface-variant hover:text-primary underline underline-offset-4 decoration-outline-variant hover:decoration-primary transition-all"
-              >
-                {link.name}
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex gap-4">
-            <button className="p-2 hover:bg-surface-container rounded-full text-on-surface-variant hover:text-primary transition-colors border border-outline-variant">
-              <Mail size={18} />
-            </button>
-            <button className="p-2 hover:bg-surface-container rounded-full text-on-surface-variant hover:text-primary transition-colors border border-outline-variant">
-              <MapPin size={18} />
-            </button>
-            <button className="p-2 hover:bg-surface-container rounded-full text-on-surface-variant hover:text-primary transition-colors border border-outline-variant">
-              <Phone size={18} />
-            </button>
-          </div>
-        </div>
-
-        <div className="pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-on-surface-variant">
-          <p>© 2024 PrimeForge Industries. Built for industrial precision.</p>
-          <div className="flex gap-8 font-bold text-primary uppercase text-[10px] tracking-widest">
-            <span>HQ: Detroit, USA</span>
-            <span>R&D: Berlin, Germany</span>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
+        </footer>
+    );
 }
