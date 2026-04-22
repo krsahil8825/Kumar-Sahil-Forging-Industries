@@ -57,21 +57,21 @@ export default function Footer() {
                         <h3 className="text-xs font-bold uppercase tracking-[0.35em] text-primary">Contact</h3>
 
                         <div className="grid gap-3 text-sm text-on-surface-variant">
-                            <div className="flex items-start justify-center gap-3 rounded-2xl border border-outline-variant/70 bg-white/70 px-4 py-3 text-left lg:justify-start">
+                            <div className="flex items-start justify-center gap-3 px-4 py-3 text-left lg:justify-start hover:rounded-2xl hover:border hover:border-outline-variant/70 hover:bg-white/70">
                                 <Mail size={16} className="mt-0.5 shrink-0 text-primary" />
                                 <a className="min-w-0 break-all leading-relaxed hover:text-primary" href={`mailto:${SITE.email}`}>
                                     {SITE.email}
                                 </a>
                             </div>
 
-                            <div className="flex items-start justify-center gap-3 rounded-2xl border border-outline-variant/70 bg-white/70 px-4 py-3 text-left lg:justify-start">
+                            <div className="flex items-start justify-center gap-3 px-4 py-3 text-left lg:justify-start hover:rounded-2xl hover:border hover:border-outline-variant/70 hover:bg-white/70">
                                 <Phone size={16} className="mt-0.5 shrink-0 text-primary" />
                                 <a className="leading-relaxed hover:text-primary" href={`tel:${SITE.phone}`}>
                                     {SITE.phone}
                                 </a>
                             </div>
 
-                            <div className="flex items-start justify-center gap-3 rounded-2xl border border-outline-variant/70 bg-white/70 px-4 py-3 text-left lg:justify-start">
+                            <div className="flex items-start justify-center gap-3 px-4 py-3 text-left lg:justify-start hover:rounded-2xl hover:border hover:border-outline-variant/70 hover:bg-white/70">
                                 <MapPin size={16} className="mt-0.5 shrink-0 text-primary" />
                                 <span className="leading-relaxed text-center lg:text-left">
                                     <span className="block">{SITE.address.street}</span>

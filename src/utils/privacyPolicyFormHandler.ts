@@ -27,7 +27,7 @@ export function validateComplianceForm(form: HTMLFormElement): boolean {
     }
 
     const requestType = String(formData.get("requestType") ?? "").trim();
-    if (!ALLOWED_REQUEST_TYPES.includes(requestType)) {
+    if (!ALLOWED_REQUEST_TYPES.includes(requestType as any)) {
         window.alert("Form is not valid.");
         window.location.reload();
         return false;

@@ -32,7 +32,7 @@ export function validateContactForm(form: HTMLFormElement): boolean {
     }
 
     const productInterest = String(formData.get("productInterest") ?? "").trim();
-    if (!ALLOWED_PRODUCTS.includes(productInterest)) {
+    if (!ALLOWED_PRODUCTS.includes(productInterest as any)) {
         window.alert("Form is not valid.");
         window.location.reload();
         return false;
