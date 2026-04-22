@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { CTA_LINKS } from "../../config/route";
-import {CATALOG_PATH} from "../../config/catalog";
+import { CTA_LINKS } from "@/src/config/route";
+import { CATALOG_PATH } from "@/src/config/catalog";
 
 export default function ProductsCta() {
     return (

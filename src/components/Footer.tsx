@@ -1,8 +1,8 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { FOOTER_LINKS } from "../config/route";
-import { SITE, BRAND, COMPANY } from "../config/site-config";
+import { FOOTER_LINKS } from "@/src/config/route";
+import { SITE, BRAND, COMPANY } from "@/src/config/site-config";
 
 export default function Footer() {
     return (

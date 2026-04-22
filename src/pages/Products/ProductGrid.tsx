@@ -1,6 +1,6 @@
 import { AnimatePresence } from "motion/react";
-import ProductCard from "../../components/ProductCard";
-import type { Product } from "../../data/products";
+import ProductCard from "@/src/components/ProductCard";
+import type { Product } from "@/src/data/products";
 
 interface ProductGridProps {
     products: Product[];

@@ -1,5 +1,5 @@
 import { Filter, Search, X } from "lucide-react";
-import type { StockStatus } from "../../data/products";
+import type { StockStatus } from "@/src/data/products";
 
 interface ProductFiltersProps {
     searchQuery: string;

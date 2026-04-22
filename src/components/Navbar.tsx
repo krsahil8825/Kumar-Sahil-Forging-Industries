@@ -3,8 +3,8 @@ import { Menu } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
 
-import { NAVLINKS, CTA_LINKS } from "../config/route";
-import { SITE, BRAND } from "../config/site-config";
+import { NAVLINKS, CTA_LINKS } from "@/src/config/route";
+import { SITE, BRAND } from "@/src/config/site-config";
 
 export default function Navbar() {
     const location = useLocation();

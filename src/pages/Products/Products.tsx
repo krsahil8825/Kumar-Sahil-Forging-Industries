@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import Pagination from "../../components/Pagination";
-import { PRODUCTS } from "../../data/products";
-import type { StockStatus } from "../../data/products";
+import Pagination from "@/src/components/Pagination";
+import { PRODUCTS } from "@/src/data/products";
+import type { StockStatus } from "@/src/data/products";
 import ProductCatalogHeader from "./ProductCatalogHeader";
 import ProductFilters from "./ProductFilters";
 import ProductGrid from "./ProductGrid";

@@ -1,7 +1,7 @@
-import type { Product } from "../data/products";
+import type { Product } from "@/src/data/products";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
-import { CTA_LINKS } from "../config/route";
+import { CTA_LINKS } from "@/src/config/route";
 
 export default function ProductCard({ product }: { product: Product }) {
     return (
