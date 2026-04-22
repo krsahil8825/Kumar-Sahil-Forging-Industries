@@ -1,38 +1,56 @@
 import { create } from 'zustand';
-import { products, Product } from '../data/products';
+import { PRODUCTS } from '../data/products';
+import type { Product } from '../data/products';
 
 interface CatalogState {
   searchQuery: string;
   currentPage: number;
   itemsPerPage: number;
   filteredProducts: Product[];
+  totalPages: number;
+
   setSearchQuery: (query: string) => void;
   setCurrentPage: (page: number) => void;
-  nextPage: () => void;
-  prevPage: () => void;
 }
 
-export const useCatalogStore = create<CatalogState>((set) => ({
+const getFilteredProducts = (query: string) => {
+  // Keep search forgiving so users can find items by name or code quickly.
+  const normalized = query.trim().toLowerCase();
+
+  if (!normalized) {
+    return PRODUCTS;
+  }
+
+  return PRODUCTS.filter((p) =>
+    `${p.name} ${p.code}`.toLowerCase().includes(normalized)
+  );
+};
+
+export const useCatalogStore = create<CatalogState>((set, get) => ({
   searchQuery: '',
   currentPage: 1,
   itemsPerPage: 6,
-  filteredProducts: products,
+  filteredProducts: PRODUCTS,
+  totalPages: Math.ceil(PRODUCTS.length / 6),
 
-  setSearchQuery: (query) => set((state) => {
-    const filtered = products.filter((p) => 
-      p.name.toLowerCase().includes(query.toLowerCase()) || 
-      p.code.toLowerCase().includes(query.toLowerCase())
-    );
-    return { searchQuery: query, filteredProducts: filtered, currentPage: 1 };
-  }),
+  setSearchQuery: (query) => {
+    const filteredProducts = getFilteredProducts(query);
+    const { itemsPerPage } = get();
 
-  setCurrentPage: (page) => set({ currentPage: page }),
-  
-  nextPage: () => set((state) => ({ 
-    currentPage: Math.min(state.currentPage + 1, Math.ceil(state.filteredProducts.length / state.itemsPerPage)) 
-  })),
-  
-  prevPage: () => set((state) => ({ 
-    currentPage: Math.max(state.currentPage - 1, 1) 
-  })),
+    set({
+      searchQuery: query,
+      currentPage: 1,
+      filteredProducts,
+      totalPages: Math.ceil(filteredProducts.length / itemsPerPage),
+    });
+  },
+
+  setCurrentPage: (page) => {
+    // Clamp page so Prev/Next clicks never push us out of valid bounds.
+    const { totalPages } = get();
+    const maxPage = totalPages > 0 ? totalPages : 1;
+    const nextPage = Math.min(Math.max(page, 1), maxPage);
+
+    set({ currentPage: nextPage });
+  },
 }));

@@ -1,0 +1,113 @@
+import { useEffect, useMemo, useState } from "react";
+import Pagination from "../../components/Pagination";
+import { PRODUCTS } from "../../data/products";
+import type { StockStatus } from "../../data/products";
+import ProductCatalogHeader from "./ProductCatalogHeader";
+import ProductFilters from "./ProductFilters";
+import ProductGrid from "./ProductGrid";
+import ProductsCta from "./ProductsCta";
+
+export default function Products() {
+    const [searchQuery, setSearchQuery] = useState("");
+    const [selectedCategory, setSelectedCategory] = useState("all");
+    const [selectedStockStatus, setSelectedStockStatus] = useState<StockStatus | "all">("all");
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const itemsPerPage = 6;
+
+    const categories = useMemo(() => Array.from(new Set(PRODUCTS.map((product) => product.category))).sort(), []);
+
+    const filteredProducts = useMemo(() => {
+        const normalizedQuery = searchQuery.trim().toLowerCase();
+
+        return PRODUCTS.filter((product) => {
+            const matchesSearch =
+                !normalizedQuery ||
+                `${product.name} ${product.code} ${product.shortDesc}`.toLowerCase().includes(normalizedQuery);
+            const matchesCategory = selectedCategory === "all" || product.category === selectedCategory;
+            const matchesStock = selectedStockStatus === "all" || product.stockStatus === selectedStockStatus;
+
+            return matchesSearch && matchesCategory && matchesStock;
+        });
+    }, [searchQuery, selectedCategory, selectedStockStatus]);
+
+    const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+
+    useEffect(() => {
+        if (totalPages === 0) {
+            if (currentPage !== 1) {
+                setCurrentPage(1);
+            }
+            return;
+        }
+
+        if (currentPage > totalPages) {
+            setCurrentPage(totalPages);
+        }
+    }, [currentPage, totalPages]);
+
+    const updateSearch = (value: string) => {
+        setSearchQuery(value);
+        setCurrentPage(1);
+    };
+
+    const updateCategory = (value: string) => {
+        setSelectedCategory(value);
+        setCurrentPage(1);
+    };
+
+    const updateStockStatus = (value: StockStatus | "all") => {
+        setSelectedStockStatus(value);
+        setCurrentPage(1);
+    };
+
+    const clearFilters = () => {
+        setSearchQuery("");
+        setSelectedCategory("all");
+        setSelectedStockStatus("all");
+        setCurrentPage(1);
+    };
+
+    const handlePageChange = (page: number) => {
+        const nextPage = Math.min(Math.max(page, 1), totalPages || 1);
+        setCurrentPage(nextPage);
+    };
+
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const currentProducts = filteredProducts.slice(startIndex, startIndex + itemsPerPage);
+
+    return (
+        <div className="flex flex-col min-h-screen">
+            <ProductCatalogHeader totalCount={filteredProducts.length} />
+
+            {/* Controls */}
+            <section className="py-10 sm:py-12 px-6 sm:px-8 max-w-7xl mx-auto w-full space-y-8">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16">
+                    <div>
+                        <h2 className="text-primary mb-2">Technical Inventory</h2>
+                        <p className="text-on-surface-variant">
+                            Browse through {filteredProducts.length} precision-engineered components.
+                        </p>
+                    </div>
+                </div>
+
+                <ProductFilters
+                    searchQuery={searchQuery}
+                    selectedCategory={selectedCategory}
+                    selectedStockStatus={selectedStockStatus}
+                    categories={categories}
+                    onSearchChange={updateSearch}
+                    onCategoryChange={updateCategory}
+                    onStockStatusChange={updateStockStatus}
+                    onReset={clearFilters}
+                />
+
+                <ProductGrid products={currentProducts} onClearFilters={clearFilters} />
+
+                <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
+            </section>
+
+            <ProductsCta />
+        </div>
+    );
+}

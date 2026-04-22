@@ -8,7 +8,7 @@ import Footer from "./components/Footer";
 // Lazy Pages
 // ==============================
 const Home = lazy(() => import("./pages/Home"));
-const Products = lazy(() => import("./pages/Products"));
+const Products = lazy(() => import("./pages/Products/Products"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
@@ -33,7 +33,7 @@ function ScrollToTop() {
 }
 
 // ==============================
-// Loading Spinner (Improved UX)
+// Loading Spinner
 // ==============================
 function PageLoader() {
     return (
@@ -49,7 +49,7 @@ function PageLoader() {
 }
 
 // ==============================
-// Route Wrapper (IMPORTANT)
+// Route Wrapper
 // ==============================
 // This ensures loader shows properly per route
 function AppRoutes() {
@@ -82,7 +82,7 @@ export default function App() {
                 <Navbar />
 
                 {/* Main Content */}
-                <main className="flex-grow pt-16">
+                <main className="grow pt-16">
                     <AppRoutes />
                 </main>
 
