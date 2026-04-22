@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { FileText, ShieldCheck, Send, Sparkles } from "lucide-react";
 import { SECTIONS, LAST_UPDATED } from "@/src/config/privacy-policy";
+import SEO from "@/src/components/SEO";
 
 function ComplianceRequestForm() {
     return (
@@ -104,6 +105,28 @@ function ComplianceRequestForm() {
 export default function PrivacyPolicy() {
     return (
         <div className="flex flex-col min-h-screen pt-20 sm:pt-24 pb-16 sm:pb-24">
+            <SEO
+                title="Privacy Policy"
+                description="Review our data governance and privacy policy covering data handling, retention, compliance processes, and support channels."
+                path="/privacy-policy"
+                type="article"
+                noIndex
+                modifiedTime={LAST_UPDATED}
+                keywords={[
+                    "privacy policy",
+                    "data governance",
+                    "compliance policy",
+                    "industrial data handling",
+                    "data retention policy",
+                ]}
+                jsonLd={{
+                    "@context": "https://schema.org",
+                    "@type": "WebPage",
+                    name: "Privacy Policy",
+                    description:
+                        "Policy document outlining data governance, retention, and compliance request procedures.",
+                }}
+            />
             <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}

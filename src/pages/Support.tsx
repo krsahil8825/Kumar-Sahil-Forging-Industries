@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { FAQ, RESOURCE_CARD } from "@/src/config/support";
 import { SITE } from "@/src/config/site-config";
+import SEO from "@/src/components/SEO";
 
 import { HelpCircle, PhoneCall } from "lucide-react";
 
@@ -61,6 +62,25 @@ function SupportFaq() {
 export default function Support() {
     return (
         <div className="flex flex-col min-h-screen pt-20 sm:pt-24 pb-16 sm:pb-24">
+            <SEO
+                title="Support"
+                description="Get technical support for specifications, order tracking, compliance questions, and manufacturing planning from our engineering team."
+                path="/support"
+                keywords={[
+                    "technical support",
+                    "manufacturing support",
+                    "order support",
+                    "engineering assistance",
+                    "industrial customer service",
+                ]}
+                jsonLd={{
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    name: "Support and FAQ",
+                    description:
+                        "Support resources and frequently asked questions for technical and operational assistance.",
+                }}
+            />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                 <section className="relative overflow-hidden rounded-3xl bg-primary text-white shadow-2xl industrial-grid mb-8 sm:mb-12">
                     <div className="absolute inset-0 bg-linear-to-r from-primary via-primary to-primary-container opacity-95" />

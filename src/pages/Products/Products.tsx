@@ -6,6 +6,7 @@ import ProductCatalogHeader from "./ProductCatalogHeader";
 import ProductFilters from "./ProductFilters";
 import ProductGrid from "./ProductGrid";
 import ProductsCta from "./ProductsCta";
+import SEO from "@/src/components/SEO";
 
 export default function Products() {
     const [searchQuery, setSearchQuery] = useState("");
@@ -78,6 +79,25 @@ export default function Products() {
 
     return (
         <div className="flex flex-col min-h-screen">
+            <SEO
+                title="Products"
+                description="Explore our catalog of precision forged steel components with technical filtering by category, availability, and application requirements."
+                path="/products"
+                keywords={[
+                    "forged products catalog",
+                    "steel components catalog",
+                    "industrial parts inventory",
+                    "custom forged components",
+                    "precision engineering products",
+                ]}
+                jsonLd={{
+                    "@context": "https://schema.org",
+                    "@type": "CollectionPage",
+                    name: "Forged Products Catalog",
+                    description:
+                        "Technical product listing of forged steel components by category, stock status, and engineering requirements.",
+                }}
+            />
             <ProductCatalogHeader totalCount={filteredProducts.length} />
 
             {/* Controls */}

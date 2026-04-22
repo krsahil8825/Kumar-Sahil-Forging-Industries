@@ -1,12 +1,31 @@
 import { motion } from "motion/react";
 import { Award } from "lucide-react";
 import { ISO_CERTIFICATIONS } from "@/src/config/ISOCertifications";
+import SEO from "@/src/components/SEO";
 
 import { CERTIFICATION_BUNDLE_PATH } from "@/src/config/static-files";
 
 export default function ISOCertifications() {
     return (
         <div className="flex flex-col min-h-screen pt-24 pb-24">
+            <SEO
+                title="ISO Certifications"
+                description="View our third-party certified quality and compliance standards with downloadable documentation for vendor qualification workflows."
+                path="/iso-certifications"
+                keywords={[
+                    "ISO certifications",
+                    "manufacturing certifications",
+                    "quality compliance",
+                    "vendor qualification documents",
+                    "industrial standards",
+                ]}
+                jsonLd={{
+                    "@context": "https://schema.org",
+                    "@type": "WebPage",
+                    name: "ISO Certifications",
+                    description: "Certification portfolio and verification resources for quality and compliance standards.",
+                }}
+            />
             <div className="max-w-250 mx-auto px-8 w-full">
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-20">
                     <div className="flex justify-center mb-6">

@@ -1,10 +1,33 @@
 import { motion } from "motion/react";
 import { Gavel, CheckCircle } from "lucide-react";
 import { TOS_CONTRACT_NOTICE, TOS_HIGHLIGHTS, TOS_LAST_UPDATED, TOS_SECTIONS } from "@/src/config/terms-of-services";
+import SEO from "@/src/components/SEO";
 
 export default function TermsOfService() {
     return (
         <div className="flex flex-col min-h-screen pt-20 sm:pt-24 pb-16 sm:pb-24">
+            <SEO
+                title="Terms of Service"
+                description="Read our terms of service covering order fulfillment, technical obligations, compliance, liabilities, and contractual scope."
+                path="/terms-of-service"
+                type="article"
+                noIndex
+                modifiedTime={TOS_LAST_UPDATED}
+                keywords={[
+                    "terms of service",
+                    "manufacturing contract terms",
+                    "industrial supply agreement",
+                    "service conditions",
+                    "legal policy",
+                ]}
+                jsonLd={{
+                    "@context": "https://schema.org",
+                    "@type": "WebPage",
+                    name: "Terms of Service",
+                    description:
+                        "Legal terms governing industrial supply, technical consultation, and contractual responsibilities.",
+                }}
+            />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
