@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from "react-route
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import WarningBanner from "@/src/components/WarningBanner";
 
 // ==============================
 // Lazy Pages
@@ -80,6 +81,8 @@ export default function App() {
             <div className="min-h-screen flex flex-col bg-surface">
                 {/* Navbar always visible */}
                 <Navbar />
+
+                <WarningBanner />
 
                 {/* Main Content */}
                 <main className="grow pt-16">
