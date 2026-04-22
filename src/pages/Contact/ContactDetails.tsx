@@ -23,12 +23,12 @@ function InquiryPointItem({ info }: { info: InquiryPoint }) {
             </div>
 
             <div className="min-w-0">
-                <p className="font-label text-[10px] sm:text-xs uppercase text-on-surface-variant mb-1 sm:mb-2 font-bold tracking-widest">
+                <p className="font-label text-[10px] sm:text-xs md:text-sm uppercase text-on-surface-variant mb-1 sm:mb-2 font-bold tracking-widest">
                     {info.title}
                 </p>
 
                 <p
-                    className={`whitespace-pre-line wrap-break-word leading-relaxed text-sm sm:text-base ${
+                    className={`whitespace-pre-line wrap-break-word leading-relaxed text-[12px] sm:text-base md:text-lg ${
                         info.highlight ? "text-primary font-bold text-base sm:text-lg" : "text-on-surface-variant"
                     }`}
                 >

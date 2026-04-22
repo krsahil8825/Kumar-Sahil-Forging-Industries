@@ -25,9 +25,6 @@ export function ExpertiseCard({ title, desc, image }: ExpertiseCardProps) {
             <div className="p-10">
                 <h4 className="text-xl font-bold text-primary mb-3">{title}</h4>
                 <p className="text-sm text-on-surface-variant mb-8 leading-relaxed">{desc}</p>
-                <button className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest group/link">
-                    Learn More <ArrowRight size={14} className="group-hover/link:translate-x-1 transition-transform" />
-                </button>
             </div>
         </motion.div>
     );

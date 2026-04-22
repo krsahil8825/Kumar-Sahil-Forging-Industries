@@ -15,14 +15,14 @@ export default function ProductsCta() {
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full lg:w-auto">
                     <Link
                         to={CTA_LINKS.path}
-                        className="bg-primary text-on-primary px-8 py-4 font-bold uppercase tracking-widest text-xs sm:text-sm shadow-lg whitespace-nowrap"
+                        className="bg-primary text-on-primary px-2 sm:px-8 py-4 font-bold uppercase tracking-widest text-xs sm:text-sm shadow-lg whitespace-nowrap text-center"
                     >
                         Consult an Engineer
                     </Link>
                     <a
                         href={CATALOG_PATH}
                         download
-                        className="border border-outline text-on-surface px-8 py-4 font-bold uppercase tracking-widest text-xs sm:text-sm hover:bg-surface-container-low transition-colors whitespace-nowrap text-center"
+                        className="border border-outline text-on-surface px-2 sm:px-8 py-4 font-bold uppercase tracking-widest text-xs sm:text-sm hover:bg-surface-container-low transition-colors whitespace-nowrap text-center"
                         target="_blank"
                         rel="noopener noreferrer"
                     >

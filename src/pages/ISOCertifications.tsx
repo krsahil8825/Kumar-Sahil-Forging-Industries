@@ -33,7 +33,7 @@ export default function ISOCertifications() {
                             <Award size={32} />
                         </div>
                     </div>
-                    <h1 className="text-primary text-5xl font-black mb-4 uppercase tracking-tighter">Accreditations</h1>
+                    <h1 className="text-primary text-3xl md:text-5xl font-black mb-4 uppercase tracking-tighter">Accreditations</h1>
                     <p className="text-on-surface-variant max-w-xl mx-auto text-lg">
                         Third-party certified standards that define our commitment to engineering integrity.
                     </p>
@@ -67,18 +67,20 @@ export default function ISOCertifications() {
                 <motion.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
-                    className="mt-20 p-12 bg-surface-container border border-outline-variant industrial-grid"
+                    className="mt-20 rounded-3xl border border-outline-variant bg-surface-container px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12 industrial-grid"
                 >
-                    <div className="max-w-2xl mx-auto text-center">
-                        <h3 className="text-primary text-2xl font-bold mb-4">Need Verification Documents?</h3>
-                        <p className="text-on-surface-variant mb-10">
+                    <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+                        <h3 className="text-balance text-primary text-2xl font-bold mb-4 sm:text-3xl">
+                            Need Verification Documents?
+                        </h3>
+                        <p className="max-w-xl text-pretty text-on-surface-variant mb-8 sm:mb-10">
                             Download the full PDF certification packages for our US, EU, and Asian facilities to include in your
                             vendor qualification files.
                         </p>
                         <a
                             href={CERTIFICATION_BUNDLE_PATH}
                             download
-                            className="bg-primary text-white px-10 py-4 font-bold uppercase tracking-[0.2em] text-xs hover:bg-primary-container active:scale-95 transition-all shadow-xl"
+                            className="inline-flex w-full max-w-sm items-center justify-center rounded-full bg-primary px-6 py-4 text-center text-xs font-bold uppercase tracking-[0.2em] text-white shadow-xl transition-all hover:bg-primary-container active:scale-95 sm:px-10"
                         >
                             Download Certification Bundle
                         </a>

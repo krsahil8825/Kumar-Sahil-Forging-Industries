@@ -182,9 +182,6 @@ export default function PrivacyPolicy() {
                                     </div>
                                     <div className="min-w-0">
                                         <h2 className="text-xl sm:text-2xl font-bold text-primary">{section.title}</h2>
-                                        <p className="text-xs uppercase tracking-[0.25em] text-on-surface-variant font-bold mt-2">
-                                            Policy section {i + 1}
-                                        </p>
                                     </div>
                                 </div>
                                 <p className="text-on-surface-variant leading-relaxed text-base sm:text-lg">{section.content}</p>
