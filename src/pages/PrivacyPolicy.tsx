@@ -1,12 +1,28 @@
+import { useState } from "react";
 import { motion } from "motion/react";
 import { FileText, ShieldCheck, Send, Sparkles } from "lucide-react";
 import { SECTIONS, LAST_UPDATED } from "@/src/config/privacy-policy";
 import SEO from "@/src/components/SEO";
+import { handleComplianceForm } from "@/src/utils/privacyPolicyFormHandler";
 
 function ComplianceRequestForm() {
+    const [feedback, setFeedback] = useState("");
+    const [isSuccess, setIsSuccess] = useState(false);
+
     return (
         <form
-            onSubmit={(event) => event.preventDefault()}
+            onSubmit={(event) => {
+                const result = handleComplianceForm(event);
+                if (!result.ok) {
+                    setIsSuccess(false);
+                    setFeedback(result.message || "Your request could not be submitted. Please try again.");
+                    return;
+                }
+
+                setIsSuccess(true);
+                setFeedback(result.message);
+                event.currentTarget.reset();
+            }}
             className="bg-white border border-outline-variant overflow-hidden shadow-2xl rounded-2xl"
         >
             <div className="bg-surface-container-low px-6 sm:px-8 py-5 border-b border-outline-variant">
@@ -33,8 +49,10 @@ function ComplianceRequestForm() {
                             Full Name
                         </label>
                         <input
+                            name="fullName"
                             type="text"
                             placeholder="Enter your name"
+                            required
                             className="w-full bg-white border border-outline-variant px-4 py-3 focus:outline-none focus:border-primary transition-colors font-medium"
                         />
                     </div>
@@ -43,8 +61,10 @@ function ComplianceRequestForm() {
                             Company
                         </label>
                         <input
+                            name="company"
                             type="text"
                             placeholder="Organization name"
+                            required
                             className="w-full bg-white border border-outline-variant px-4 py-3 focus:outline-none focus:border-primary transition-colors font-medium"
                         />
                     </div>
@@ -55,8 +75,10 @@ function ComplianceRequestForm() {
                         Email Address
                     </label>
                     <input
+                        name="email"
                         type="email"
                         placeholder="name@company.com"
+                        required
                         className="w-full bg-white border border-outline-variant px-4 py-3 focus:outline-none focus:border-primary transition-colors font-medium"
                     />
                 </div>
@@ -66,7 +88,9 @@ function ComplianceRequestForm() {
                         Request Type
                     </label>
                     <select
+                        name="requestType"
                         defaultValue=""
+                        required
                         className="w-full bg-white border border-outline-variant px-4 py-3 focus:outline-none focus:border-primary transition-colors font-medium appearance-none cursor-pointer"
                     >
                         <option value="" disabled>
@@ -84,12 +108,25 @@ function ComplianceRequestForm() {
                         Message
                     </label>
                     <textarea
+                        name="message"
                         rows={5}
                         placeholder="Briefly describe your request."
+                        required
                         className="w-full bg-white border border-outline-variant px-4 py-3 focus:outline-none focus:border-primary transition-colors font-medium resize-none"
                     />
                 </div>
 
+                {feedback && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className={`rounded-lg px-4 py-3 text-sm font-medium ${isSuccess ? "border border-emerald-300 bg-emerald-50 text-emerald-900" : "border border-rose-300 bg-rose-50 text-rose-900"}`}
+                        role={isSuccess ? "status" : "alert"}
+                        aria-live={isSuccess ? "polite" : "assertive"}
+                    >
+                        {feedback}
+                    </motion.div>
+                )}
                 <button
                     type="submit"
                     className="w-full bg-primary text-white py-4 px-8 font-bold uppercase tracking-[0.2em] text-sm flex items-center justify-center gap-3 hover:bg-primary-container active:scale-[0.98] transition-all shadow-xl"
@@ -123,8 +160,7 @@ export default function PrivacyPolicy() {
                     "@context": "https://schema.org",
                     "@type": "WebPage",
                     name: "Privacy Policy",
-                    description:
-                        "Policy document outlining data governance, retention, and compliance request procedures.",
+                    description: "Policy document outlining data governance, retention, and compliance request procedures.",
                 }}
             />
             <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">

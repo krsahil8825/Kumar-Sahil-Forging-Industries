@@ -50,7 +50,7 @@ export const CONTACT = {
     ],
     regionalHubs: SITE.regionalHubs,
     standards: ["ISO-9001", "AS9100D", "ITAR-REG", "IATF-16949"],
-    responseTime: "Our engineers typically respond within 12 business hours.",
+    responseTime: "Our engineering team typically responds within 12 business hours.",
     mapLabel: `Main Facility ${SITE.address.city}`,
 } as const;
 
