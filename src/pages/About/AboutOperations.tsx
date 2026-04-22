@@ -2,6 +2,7 @@ import { Activity, Settings } from "lucide-react";
 import industrialRobotImage from "@/src/assets/images/about/industry-robot.png";
 import advancedMetallurgyLabImage from "@/src/assets/images/about/advanced-metallurgy-lab.png";
 import customFabricationImage from "@/src/assets/images/about/custom-fabrication.jpg";
+import OptimizedImage from "@/src/components/OptimizedImage";
 
 export function AboutOperations() {
     return (
@@ -13,7 +14,7 @@ export function AboutOperations() {
 
             <div className="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-4 h-300 md:h-175">
                 <div className="md:col-span-2 md:row-span-2 relative group overflow-hidden border border-outline-variant">
-                    <img
+                    <OptimizedImage
                         src={industrialRobotImage}
                         className="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105"
                         alt="Robotic Integration"
@@ -28,7 +29,7 @@ export function AboutOperations() {
                 </div>
 
                 <div className="md:col-span-2 relative group overflow-hidden border border-outline-variant">
-                    <img
+                    <OptimizedImage
                         src={advancedMetallurgyLabImage}
                         className="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105"
                         alt="Advanced Metallurgy"
@@ -50,7 +51,7 @@ export function AboutOperations() {
                 </div>
 
                 <div className="relative group overflow-hidden border border-outline-variant">
-                    <img
+                    <OptimizedImage
                         src={customFabricationImage}
                         className="w-full h-full object-cover grayscale brightness-50 transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105"
                         alt="Heavy Forge"

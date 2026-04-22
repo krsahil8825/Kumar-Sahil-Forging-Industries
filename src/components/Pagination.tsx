@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { memo, useMemo } from "react";
 
 interface PaginationProps {
     currentPage: number;
@@ -23,11 +24,11 @@ function getVisiblePages(currentPage: number, totalPages: number) {
     return [1, "ellipsis", currentPage - 1, currentPage, currentPage + 1, "ellipsis", totalPages] as const;
 }
 
-export default function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
+function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
 
     if (totalPages <= 1) return null;
 
-    const pages = getVisiblePages(currentPage, totalPages);
+    const pages = useMemo(() => getVisiblePages(currentPage, totalPages), [currentPage, totalPages]);
 
     return (
         <div className="flex justify-center items-center gap-2 mt-12">
@@ -78,3 +79,5 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pa
         </div>
     );
 }
+
+export default memo(Pagination);

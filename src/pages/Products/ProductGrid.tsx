@@ -1,4 +1,4 @@
-import { AnimatePresence } from "motion/react";
+import { memo } from "react";
 import ProductCard from "@/src/components/ProductCard";
 import type { Product } from "@/src/data/products";
 
@@ -7,7 +7,7 @@ interface ProductGridProps {
     onClearFilters: () => void;
 }
 
-export default function ProductGrid({ products, onClearFilters }: ProductGridProps) {
+function ProductGrid({ products, onClearFilters }: ProductGridProps) {
     if (!products.length) {
         return (
             <div className="py-20 text-center border-2 border-dashed border-outline-variant">
@@ -22,13 +22,13 @@ export default function ProductGrid({ products, onClearFilters }: ProductGridPro
 
     return (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
-            <AnimatePresence mode="popLayout">
-                {products.map((product) => (
-                    <div key={product.id}>
-                        <ProductCard product={product} />
-                    </div>
-                ))}
-            </AnimatePresence>
+            {products.map((product) => (
+                <div key={product.id}>
+                    <ProductCard product={product} />
+                </div>
+            ))}
         </div>
     );
 }
+
+export default memo(ProductGrid);

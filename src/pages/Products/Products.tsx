@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
 import Pagination from "@/src/components/Pagination";
 import { PRODUCTS } from "@/src/data/products";
 import type { StockStatus } from "@/src/data/products";
@@ -13,13 +13,14 @@ export default function Products() {
     const [selectedCategory, setSelectedCategory] = useState("all");
     const [selectedStockStatus, setSelectedStockStatus] = useState<StockStatus | "all">("all");
     const [currentPage, setCurrentPage] = useState(1);
+    const deferredSearchQuery = useDeferredValue(searchQuery);
 
     const itemsPerPage = 6;
 
     const categories = useMemo(() => Array.from(new Set(PRODUCTS.map((product) => product.category))).sort(), []);
 
     const filteredProducts = useMemo(() => {
-        const normalizedQuery = searchQuery.trim().toLowerCase();
+        const normalizedQuery = deferredSearchQuery.trim().toLowerCase();
 
         return PRODUCTS.filter((product) => {
             const matchesSearch =
@@ -30,7 +31,7 @@ export default function Products() {
 
             return matchesSearch && matchesCategory && matchesStock;
         });
-    }, [searchQuery, selectedCategory, selectedStockStatus]);
+    }, [deferredSearchQuery, selectedCategory, selectedStockStatus]);
 
     const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
 
@@ -47,35 +48,37 @@ export default function Products() {
         }
     }, [currentPage, totalPages]);
 
-    const updateSearch = (value: string) => {
+    const updateSearch = useCallback((value: string) => {
         setSearchQuery(value);
         setCurrentPage(1);
-    };
+    }, []);
 
-    const updateCategory = (value: string) => {
+    const updateCategory = useCallback((value: string) => {
         setSelectedCategory(value);
         setCurrentPage(1);
-    };
+    }, []);
 
-    const updateStockStatus = (value: StockStatus | "all") => {
+    const updateStockStatus = useCallback((value: StockStatus | "all") => {
         setSelectedStockStatus(value);
         setCurrentPage(1);
-    };
+    }, []);
 
-    const clearFilters = () => {
+    const clearFilters = useCallback(() => {
         setSearchQuery("");
         setSelectedCategory("all");
         setSelectedStockStatus("all");
         setCurrentPage(1);
-    };
+    }, []);
 
-    const handlePageChange = (page: number) => {
+    const handlePageChange = useCallback((page: number) => {
         const nextPage = Math.min(Math.max(page, 1), totalPages || 1);
         setCurrentPage(nextPage);
-    };
+    }, [totalPages]);
 
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    const currentProducts = filteredProducts.slice(startIndex, startIndex + itemsPerPage);
+    const currentProducts = useMemo(() => {
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        return filteredProducts.slice(startIndex, startIndex + itemsPerPage);
+    }, [currentPage, filteredProducts]);
 
     return (
         <div className="flex flex-col min-h-screen">

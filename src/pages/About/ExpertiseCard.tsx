@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
+import OptimizedImage from "@/src/components/OptimizedImage";
 
 type ExpertiseCardProps = {
     title: string;
@@ -14,7 +15,7 @@ export function ExpertiseCard({ title, desc, image }: ExpertiseCardProps) {
             className="bg-white border border-outline-variant overflow-hidden group shadow-sm hover:shadow-2xl transition-all duration-500"
         >
             <div className="h-56 overflow-hidden relative">
-                <img
+                <OptimizedImage
                     src={image}
                     className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
                     alt={title}

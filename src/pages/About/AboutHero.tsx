@@ -1,15 +1,17 @@
 import { motion } from "motion/react";
 import aboutHeroImage from "@/src/assets/images/about/about-hero.jpg";
 import { SITE, BRAND, ABOUT } from "@/src/config/site-config";
+import OptimizedImage from "@/src/components/OptimizedImage";
 
 export function AboutHero() {
     return (
         <section className="relative min-h-[70vh] md:min-h-[85vh] lg:min-h-screen flex items-center overflow-hidden bg-primary-container">
             {/* Background */}
             <div className="absolute inset-0 z-0">
-                <img
+                <OptimizedImage
                     src={aboutHeroImage}
                     alt={`${SITE.name} manufacturing facility`}
+                    priority
                     className="w-full h-full object-cover grayscale opacity-40"
                 />
                 <div className="absolute inset-0 bg-linear-to-r from-primary to-transparent" />

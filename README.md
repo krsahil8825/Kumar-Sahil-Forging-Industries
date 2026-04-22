@@ -1,20 +1,70 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Kumar Sahil Forging Industries Website
 
-# Run and deploy your AI Studio app
+A modern React + Vite website for Kumar Sahil Forging Industries, focused on showcasing precision-forged industrial components, company capabilities, and contact pathways for engineering inquiries.
 
-This contains everything you need to run your app locally.
+## Tech Stack
 
-View your app in AI Studio: https://ai.studio/apps/f7e7cb5d-3062-4ff7-91d1-8e6c2b7e1e2b
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
 
-## Run Locally
+## Performance Optimizations Implemented
 
-**Prerequisites:**  Node.js
+- Route-level code splitting with `React.lazy` and `Suspense`
+- Optimized image loading via reusable `OptimizedImage` component
+- Native lazy-loading for non-critical images (`loading="lazy"`)
+- High-priority eager loading for above-the-fold hero images
+- Async image decoding (`decoding="async"`) for smoother rendering
+- Catalog rerender reduction using `React.memo` on card/grid/pagination components
+- Deferred search filtering with `useDeferredValue` to avoid UI lag while typing
+- Paginated rendering so only current page product cards are rendered
 
+## Getting Started
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### Prerequisites
+
+- Node.js 18+
+- npm
+
+### Install
+
+```bash
+npm install
+```
+
+### Run Development Server
+
+```bash
+npm run dev
+```
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+### Type Check
+
+```bash
+npm run lint
+```
+
+## Project Structure
+
+```text
+src/
+	components/
+	pages/
+	data/
+	config/
+	assets/
+```
+
+## Author
+
+- Name: Kumar Sahil
+- GitHub: https://github.com/krsahil8825
+- Email: krsahil8825@gmail.com

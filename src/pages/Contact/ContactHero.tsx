@@ -1,11 +1,17 @@
 import { motion } from "motion/react";
 import contactHeroImage from "@/src/assets/images/contact/contact-hero.jpg";
+import OptimizedImage from "@/src/components/OptimizedImage";
 
 export default function ContactHero() {
     return (
         <section className="relative h-100 flex items-center overflow-hidden bg-primary-container">
             <div className="absolute inset-0 z-0">
-                <img src={contactHeroImage} className="w-full h-full object-cover opacity-20 grayscale" alt="Contact Hero" />
+                <OptimizedImage
+                    src={contactHeroImage}
+                    className="w-full h-full object-cover opacity-20 grayscale"
+                    alt="Contact Hero"
+                    priority
+                />
                 <div className="absolute inset-0 bg-primary/40 industrial-grid opacity-20" />
             </div>
             <div className="relative z-10 max-w-7xl mx-auto px-8 w-full">

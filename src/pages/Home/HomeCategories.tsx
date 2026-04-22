@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import industrialComponentsImage from "@/src/assets/images/home/industrial-components.jpg";
 import customFabricationImage from "@/src/assets/images/home/custom-fabrication.jpg";
 import { CTA_LINKS, PRODUCT_LINKS } from "@/src/config/route";
+import OptimizedImage from "@/src/components/OptimizedImage";
 
 export default function HomeCategories() {
     return (
@@ -22,7 +23,7 @@ export default function HomeCategories() {
 
             <div className="grid grid-cols-1 md:grid-cols-12 md:grid-rows-2 gap-4 sm:gap-6 h-auto md:md:h-160">
                 <div className="md:col-span-8 md:row-span-1 relative group overflow-hidden border border-outline-variant min-h-85 sm:min-h-105 md:min-h-0">
-                    <img
+                    <OptimizedImage
                         src={industrialComponentsImage}
                         className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         alt="Industrial Components"
@@ -43,7 +44,7 @@ export default function HomeCategories() {
                 </div>
 
                 <div className="md:col-span-4 md:row-span-1 relative group overflow-hidden border border-outline-variant min-h-70 sm:min-h-80 md:min-h-0">
-                    <img
+                    <OptimizedImage
                         src={customFabricationImage}
                         className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         alt="Custom Fabrication"

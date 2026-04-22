@@ -2,15 +2,17 @@ import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { CTA_LINKS, PRODUCT_LINKS } from "@/src/config/route";
 import HeroSectionManufacturingImage from "@/src/assets/images/home/HeroSectionManufacturingImage.jpg";
+import OptimizedImage from "@/src/components/OptimizedImage";
 
 export default function HomeHero() {
     return (
         <section className="relative min-h-[70vh] md:min-h-[85vh] lg:min-h-screen flex items-center overflow-hidden bg-primary-container">
             {/* Background */}
             <div className="absolute inset-0 z-0">
-                <img
+                <OptimizedImage
                     src={HeroSectionManufacturingImage}
                     alt="Hero background"
+                    priority
                     className="w-full h-full object-cover opacity-30 grayscale"
                 />
                 <div className="absolute inset-0 bg-linear-to-r from-primary to-transparent" />

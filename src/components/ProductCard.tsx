@@ -2,8 +2,10 @@ import type { Product } from "@/src/data/products";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { CTA_LINKS } from "@/src/config/route";
+import { memo } from "react";
+import OptimizedImage from "./OptimizedImage";
 
-export default function ProductCard({ product }: { product: Product }) {
+function ProductCard({ product }: { product: Product }) {
     return (
         <motion.article
             initial={{ opacity: 0, y: 24 }}
@@ -13,7 +15,7 @@ export default function ProductCard({ product }: { product: Product }) {
         >
             {/* Image */}
             <div className="relative aspect-4/3 overflow-hidden bg-surface-container">
-                <img
+                <OptimizedImage
                     src={product.image}
                     alt={product.name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -47,6 +49,8 @@ export default function ProductCard({ product }: { product: Product }) {
         </motion.article>
     );
 }
+
+export default memo(ProductCard);
 
 // Helper component to display stock status
 function StockBadge({ product }: { product: Product }) {
