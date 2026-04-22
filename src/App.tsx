@@ -10,7 +10,7 @@ import Footer from "./components/Footer";
 const Home = lazy(() => import("./pages/Home/Home"));
 const Products = lazy(() => import("./pages/Products/Products"));
 const About = lazy(() => import("./pages/About/About"));
-const Contact = lazy(() => import("./pages/Contact"));
+const Contact = lazy(() => import("./pages/Contact/Contact"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const ISOCertifications = lazy(() => import("./pages/ISOCertifications"));

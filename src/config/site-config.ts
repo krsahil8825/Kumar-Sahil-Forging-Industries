@@ -5,7 +5,7 @@
 export const SITE = {
     url: "kumarsahilforgingindustries.pages.dev",
     email: "contact@kumarsahilforgingindustries.pages.dev",
-    phone: "+91 90000 00000",
+    phone: "+91 XXXXXXXXXX",
     locale: "en-IN",
     name: "Kumar Sahil Forging Industries",
     shortName: "KSFI",
@@ -16,6 +16,44 @@ export const SITE = {
         zip: "110001",
         country: "India",
     },
+    regional_address: [
+        { region: "North America", address: "456 Industrial Park, Houston, TX 77001, USA" },
+        { region: "Europe", address: "789 Manufacturing Blvd, Frankfurt, Germany 60327" },
+    ]
+} as const;
+
+
+// ==============================
+// Contact Content
+// ==============================
+
+const headquartersAddress = `${SITE.address.street}\n${SITE.address.city}, ${SITE.address.state} ${SITE.address.zip}\n${SITE.address.country}`;
+
+export const CONTACT = {
+    inquiryPoints: [
+        {
+            title: "Global Headquarters",
+            desc: headquartersAddress,
+            type: "address",
+            highlight: false,
+        },
+        {
+            title: "Technical Support",
+            desc: SITE.phone,
+            type: "phone",
+            highlight: true,
+        },
+        {
+            title: "General Inquiries",
+            desc: SITE.email,
+            type: "email",
+            highlight: true,
+        },
+    ],
+    regionalHubs: SITE.regional_address,
+    standards: ["ISO-9001", "AS9100D", "ITAR-REG", "IATF-16949"],
+    responseTime: "Our engineers typically respond within 12 business hours.",
+    mapLabel: `Main Facility ${SITE.address.city}`,
 } as const;
 
 
