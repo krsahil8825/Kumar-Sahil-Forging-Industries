@@ -1,1 +1,0 @@
-export const CATALOG_PATH = "/Catalog.pdf" as const;

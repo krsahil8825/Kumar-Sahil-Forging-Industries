@@ -87,6 +87,15 @@ export const ABOUT = {
 
     philosophy:
         "We focus on long-term partnerships, delivering engineering excellence through quality, trust, and continuous improvement.",
+
+    legacy: {
+        since: "Since 1982",
+        title: "A Legacy of Industrial Precision",
+        paragraphs: [
+            "Founded in 1982, Kumar Sahil Forging Industries began with a single hydraulic press and a vision to redefine steel performance standards. Today, we operate 1.2 million square feet of climate-controlled production facilities across three continents.",
+            "Our commitment to 0.001mm tolerance levels has made us the preferred partner for aerospace, defense, and renewable energy sectors worldwide.",
+        ],
+    },
 } as const;
 
 
