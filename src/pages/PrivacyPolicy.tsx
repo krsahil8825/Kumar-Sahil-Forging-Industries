@@ -22,8 +22,8 @@ function ComplianceRequestForm() {
 
             <div className="p-6 sm:p-8 space-y-6">
                 <p className="text-sm text-on-surface-variant leading-relaxed">
-                    Use this form to request policy clarification, retention details, or a secure audit from the data
-                    protection team.
+                    Use this form to request policy clarification, retention details, or a secure audit from the data protection
+                    team.
                 </p>
 
                 <div className="grid grid-cols-1 gap-5">
@@ -49,17 +49,15 @@ function ComplianceRequestForm() {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div className="space-y-2">
-                        <label className="font-label text-xs uppercase tracking-widest font-bold text-on-surface-variant">
-                            Email Address
-                        </label>
-                        <input
-                            type="email"
-                            placeholder="name@company.com"
-                            className="w-full bg-white border border-outline-variant px-4 py-3 focus:outline-none focus:border-primary transition-colors font-medium"
-                        />
-                    </div>
+                <div className="space-y-2">
+                    <label className="font-label text-xs uppercase tracking-widest font-bold text-on-surface-variant">
+                        Email Address
+                    </label>
+                    <input
+                        type="email"
+                        placeholder="name@company.com"
+                        className="w-full bg-white border border-outline-variant px-4 py-3 focus:outline-none focus:border-primary transition-colors font-medium"
+                    />
                 </div>
 
                 <div className="space-y-2">
@@ -103,7 +101,6 @@ function ComplianceRequestForm() {
     );
 }
 
-
 export default function PrivacyPolicy() {
     return (
         <div className="flex flex-col min-h-screen pt-20 sm:pt-24 pb-16 sm:pb-24">
@@ -127,8 +124,8 @@ export default function PrivacyPolicy() {
                                 Privacy Policy
                             </h1>
                             <p className="text-on-surface-variant text-base sm:text-lg leading-relaxed border-l-4 border-primary pl-5 sm:pl-6 max-w-3xl">
-                                Standard Operating Procedure for Data Governance. Verified for global industrial operations.
-                                Last updated: {LAST_UPDATED}.
+                                Standard Operating Procedure for Data Governance. Verified for global industrial operations. Last
+                                updated: {LAST_UPDATED}.
                             </p>
                         </div>
 
@@ -167,9 +164,7 @@ export default function PrivacyPolicy() {
                                         </p>
                                     </div>
                                 </div>
-                                <p className="text-on-surface-variant leading-relaxed text-base sm:text-lg">
-                                    {section.content}
-                                </p>
+                                <p className="text-on-surface-variant leading-relaxed text-base sm:text-lg">{section.content}</p>
                             </motion.section>
                         ))}
                     </div>
@@ -186,7 +181,9 @@ export default function PrivacyPolicy() {
                                     <Sparkles size={18} />
                                     <p className="text-xs uppercase tracking-[0.25em] font-bold opacity-80">Need help?</p>
                                 </div>
-                                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3">Request a compliance review</h2>
+                                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3">
+                                    Request a compliance review
+                                </h2>
                                 <p className="text-white/85 leading-relaxed text-sm sm:text-base">
                                     Use the form below to contact the policy team directly with a clean, simple request.
                                 </p>
@@ -200,5 +197,3 @@ export default function PrivacyPolicy() {
         </div>
     );
 }
-
-

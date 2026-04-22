@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { useState } from "react";
 
 import { NAVLINKS, CTA_LINKS } from "@/src/config/route";
-import { SITE, BRAND } from "@/src/config/site-config";
+import { SITE } from "@/src/config/site-config";
 
 export default function Navbar() {
     const location = useLocation();
@@ -16,7 +16,7 @@ export default function Navbar() {
             <div className="max-w-7xl mx-auto px-6 flex justify-between items-center h-full">
                 {/* Logo */}
                 <Link to="/" className="font-black tracking-tight text-primary uppercase">
-                    <span className="text-lg lg:hidden">{BRAND.short}</span>
+                    <span className="text-lg lg:hidden">{SITE.shortName}</span>
                     <span className="hidden lg:block text-xl">{SITE.name}</span>
                 </Link>
 
