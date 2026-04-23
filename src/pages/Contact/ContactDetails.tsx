@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { MapPin, Phone, Mail } from "lucide-react";
-import contactMapImage from "@/src/assets/images/contact/contact-map.jpg";
+import worldMapImage from "@/src/assets/images/contact/world-map.png";
 import { CONTACT } from "@/src/config/site-config";
 import OptimizedImage from "@/src/components/OptimizedImage";
 
@@ -87,9 +87,9 @@ export default function ContactDetails() {
             {/* Map Section */}
             <div className="relative w-full h-55 sm:h-65 lg:aspect-video border border-outline-variant grayscale hover:grayscale-0 transition-all duration-700 overflow-hidden group">
                 <OptimizedImage
-                    src={contactMapImage}
+                    src={worldMapImage}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    alt="Facility map style"
+                    alt="World map style"
                 />
 
                 <div className="absolute inset-0 bg-primary/10" />
