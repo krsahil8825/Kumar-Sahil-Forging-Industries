@@ -18,6 +18,7 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const ISOCertifications = lazy(() => import("./pages/ISOCertifications"));
 const Support = lazy(() => import("./pages/Support"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const ROUTE_COMPONENTS: Record<AppRouteKey, ElementType> = {
     home: Home,
@@ -74,6 +75,7 @@ function AppRoutes() {
                     const PageComponent = ROUTE_COMPONENTS[key];
                     return <Route key={key} path={path} element={<PageComponent />} />;
                 })}
+                <Route path="*" element={<NotFound />} />
             </Routes>
         </Suspense>
     );
