@@ -7,6 +7,7 @@ export const SITE = {
     shortName: "KSFI",
     email: "contact@example.com",
     phone: "+91 XXXXXXXXXX",
+    url: "https://kumarsahilforgingindustries.pages.dev",
     address: {
         street: "123 Industrial Area, Sector 62",
         city: "Noida",

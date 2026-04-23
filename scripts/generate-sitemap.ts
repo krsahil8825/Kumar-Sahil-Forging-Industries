@@ -4,8 +4,9 @@ import { fileURLToPath } from "node:url";
 import { SitemapStream, streamToPromise } from "sitemap";
 
 import { SITEMAP_ROUTES } from "../src/config/routes";
+import { SITE } from "../src/config/site-config";
 
-const BASE_URL = "https://kumarsahilforgingindustries.pages.dev";
+const BASE_URL = SITE.url;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
