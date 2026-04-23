@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
-import { CTA_LINKS, PRODUCT_LINKS } from "@/src/config/route";
+import { CTA_LINKS, PRODUCT_LINKS } from "@/src/config/nav-links";
 import HeroSectionManufacturingImage from "@/src/assets/images/home/HeroSectionManufacturingImage.jpg";
 import OptimizedImage from "@/src/components/OptimizedImage";
 

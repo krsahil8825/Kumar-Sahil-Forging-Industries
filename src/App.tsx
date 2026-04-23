@@ -1,9 +1,11 @@
 import { useEffect, Suspense, lazy } from "react";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import type { ElementType } from "react";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import WarningBanner from "@/src/components/WarningBanner";
+import { APP_ROUTES, type AppRouteKey } from "@/src/config/routes";
 
 // ==============================
 // Lazy Pages
@@ -16,6 +18,17 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const ISOCertifications = lazy(() => import("./pages/ISOCertifications"));
 const Support = lazy(() => import("./pages/Support"));
+
+const ROUTE_COMPONENTS: Record<AppRouteKey, ElementType> = {
+    home: Home,
+    products: Products,
+    about: About,
+    contact: Contact,
+    privacyPolicy: PrivacyPolicy,
+    termsOfService: TermsOfService,
+    isoCertifications: ISOCertifications,
+    support: Support,
+};
 
 // ==============================
 // Scroll To Top
@@ -57,14 +70,10 @@ function AppRoutes() {
     return (
         <Suspense fallback={<PageLoader />}>
             <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/products" element={<Products />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                <Route path="/terms-of-service" element={<TermsOfService />} />
-                <Route path="/iso-certifications" element={<ISOCertifications />} />
-                <Route path="/support" element={<Support />} />
+                {APP_ROUTES.map(({ key, path }) => {
+                    const PageComponent = ROUTE_COMPONENTS[key];
+                    return <Route key={key} path={path} element={<PageComponent />} />;
+                })}
             </Routes>
         </Suspense>
     );

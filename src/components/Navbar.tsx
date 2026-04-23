@@ -3,7 +3,7 @@ import { Menu } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
 
-import { NAVLINKS, CTA_LINKS } from "@/src/config/route";
+import { NAVLINKS, CTA_LINKS } from "@/src/config/nav-links";
 import { SITE } from "@/src/config/site-config";
 
 export default function Navbar() {

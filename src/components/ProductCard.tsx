@@ -1,7 +1,7 @@
 import type { Product } from "@/src/data/products";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
-import { CTA_LINKS } from "@/src/config/route";
+import { CTA_LINKS } from "@/src/config/nav-links";
 import { memo } from "react";
 import OptimizedImage from "./OptimizedImage";
 

@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import industrialComponentsImage from "@/src/assets/images/home/industrial-components.jpg";
 import customFabricationImage from "@/src/assets/images/home/custom-fabrication.jpg";
-import { CTA_LINKS, PRODUCT_LINKS } from "@/src/config/route";
+import { CTA_LINKS, PRODUCT_LINKS } from "@/src/config/nav-links";
 import OptimizedImage from "@/src/components/OptimizedImage";
 
 export default function HomeCategories() {
